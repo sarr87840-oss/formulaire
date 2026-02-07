@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="formulaire.css">
+</head>
+<body>
+    <div class="container">
+        <form action="" method="post" id="form">
+            <label>Email</label> <br>
+            <input type="text" id="email" placeholder="Entrez votre email"><br> <br>
+
+            <label>Téléphone</label> <br>
+            <input type="text" id="tel" placeholder="Entrez votre numéro de téléphone"><br> <br>
+
+            <label>Mot de passe</label> <br>
+            <input type="password" id="mpd" placeholder="Entrez votre mot de passe"><br> <br>
+
+            <button type="submit">Envoyer</button>
+        </form>
+
+        <p id="mes"></p>
+    </div>
+
+    <script>
+        let form = document.getElementById("form");
+        let message = document.getElementById("mes");
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            let email = document.getElementById("email").value.trim();
+            let tel = document.getElementById("tel").value;
+            let password = document.getElementById("mpd").value.trim();
+
+            // REGEX
+            let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            let passwordRegex = /^(?=.[A-Za-z])(?=.\d).{8,}$/;
+
+            if (!emailRegex.test(email)) {
+                message.innerText = "Email invalide.";
+                message.style.color = "blue";
+            } 
+            else if (tel.length < 9 || isNaN(tel)) {
+                message.innerText = "Numéro de téléphone invalide.";
+                message.style.color = "blue";
+            }
+            else if (!passwordRegex.test(password)) {
+                message.innerText = "Mot de passe invalide (8 caractères, lettres et chiffres).";
+                message.style.color = "blue";
+            }
+            else {
+                message.innerText = "Données valides";
+                message.style.color = "blue";
+            }
+        });
+    </script>
+</body>
+</html>
